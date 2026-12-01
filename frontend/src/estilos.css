@@ -961,42 +961,101 @@ button { background: var(--acento); color: #fff; border: 0; border-radius: 6px; 
   --intro-texto: #f7fbf8;
   --intro-secundario: #d6e2d8;
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2rem;
+  overflow: hidden;
   left: 50%;
   width: 100vw;
   margin: 0 0 1rem;
   padding: 2rem max(1rem, calc((100vw - 1280px) / 2));
   transform: translateX(-50%);
   border-bottom: 3px solid var(--intro-acento);
-  background: var(--intro-fondo);
+  background:
+    radial-gradient(circle at 85% 35%, color-mix(in srgb, var(--intro-acento) 13%, transparent), transparent 15rem),
+    linear-gradient(125deg, var(--intro-fondo), #06452d);
   color: var(--intro-texto);
 }
 
-.planificador__intro h1 {
-  max-width: 54rem;
-  margin: 0 0 0.5rem;
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-style: italic;
-  font-weight: 850;
-  line-height: 1.05;
+.planificador__intro-contenido {
+  min-width: 0;
+}
+
+.planificador__intro-etiqueta {
+  display: inline-flex;
+  margin-bottom: 1rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--intro-acento) 65%, transparent);
+  border-radius: 999px;
+  color: var(--intro-acento);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.planificador__intro h1 {
+  max-width: 58rem;
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-transform: none;
 }
 
 .planificador__intro-acento {
   color: var(--intro-acento);
 }
 
+.planificador__intro-recorrido {
+  width: clamp(9rem, 18vw, 15rem);
+  height: auto;
+  margin-right: 1rem;
+  opacity: 0.9;
+}
+
+.planificador__intro-trazo {
+  fill: none;
+  stroke: var(--intro-acento);
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.planificador__intro-parada {
+  fill: var(--intro-fondo);
+  stroke: var(--intro-acento);
+  stroke-width: 3;
+}
+
+.planificador__intro-parada--activa {
+  fill: var(--intro-acento);
+}
+
 .planificador__intro p {
   max-width: 42rem;
   margin: 0;
   color: var(--intro-secundario);
-  font-size: 1rem;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
   line-height: 1.6;
 }
 
 @media (max-width: 700px) {
   .planificador__intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
     padding-top: 1.5rem;
     padding-bottom: 1.5rem;
+  }
+
+  .planificador__intro-recorrido {
+    display: none;
+  }
+
+  .planificador__intro-etiqueta {
+    margin-bottom: 0.75rem;
   }
 }
 /* Ajustar el ancho de la portada */

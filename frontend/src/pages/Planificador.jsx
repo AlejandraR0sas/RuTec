@@ -141,12 +141,20 @@ function obtenerDiaActual() {
   return (
     <>
       <section className="planificador__intro" aria-labelledby="planificador-titulo">
-        <h1 id="planificador-titulo">
-          ¿Cómo llego al <span className="planificador__intro-acento">TEC</span> hoy?
-        </h1>
-        <p>
-          Te decimos qué línea tomar, dónde transbordar, cuánto tardas y cuándo pasa el siguiente camión.
-        </p>
+        <div className="planificador__intro-contenido">
+          <span className="planificador__intro-etiqueta">RuTec · MetroRed · ITSSLPC</span>
+          <h1 id="planificador-titulo">
+            Planea tu viaje.<br />
+            <span className="planificador__intro-acento">Mejoremos la conexión.</span>
+          </h1>
+          <p>Rutas para llegar al Tec y propuestas para conectar más zonas.</p>
+        </div>
+        <svg className="planificador__intro-recorrido" viewBox="0 0 220 120" aria-hidden="true">
+          <path className="planificador__intro-trazo" d="M22 94h42c18 0 25-10 25-28V52c0-19 12-31 31-31h76" />
+          <circle className="planificador__intro-parada" cx="22" cy="94" r="8" />
+          <circle className="planificador__intro-parada" cx="89" cy="66" r="8" />
+          <circle className="planificador__intro-parada planificador__intro-parada--activa" cx="196" cy="21" r="9" />
+        </svg>
       </section>
         <div className="planificador__pagina">
           <div className="planificador__columna">
