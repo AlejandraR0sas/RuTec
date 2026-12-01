@@ -1069,3 +1069,195 @@ main:has(.planificador__intro) {
   width: 100%;
   transform: none;
 }
+
+/* Formulario de solicitud */
+.solicitud {
+  --sol-verde: #04321f;
+  --sol-lima: #91c91f;
+  --sol-margen: clamp(1rem, 4vw, 2rem);
+  width: 100%;
+  padding: clamp(1.25rem, 4vw, 2.5rem) 1rem 3rem;
+}
+
+.solicitud form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: min(100%, 46rem);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 1.4rem;
+  background: #fff;
+  box-shadow: 0 1rem 2.75rem rgb(4 50 31 / 12%);
+}
+
+.solicitud form > h1 {
+  grid-column: 1 / -1;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0;
+  padding: clamp(1.5rem, 4vw, 2.25rem) var(--sol-margen);
+  border-bottom: 3px solid var(--sol-lima);
+  background: linear-gradient(120deg, #04321f, #075334);
+  color: #fff;
+  font-size: clamp(1.7rem, 4vw, 2.25rem);
+}
+
+.solicitud form > h1::after {
+  position: absolute;
+  z-index: -1;
+  top: -5rem;
+  right: -2rem;
+  width: 13rem;
+  aspect-ratio: 1;
+  border: 1.4rem solid rgb(145 201 31 / 13%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.1rem rgb(145 201 31 / 8%);
+  content: "";
+}
+
+.solicitud form > label {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 0.45rem;
+  margin: 0 var(--sol-margen);
+  color: var(--texto);
+  font-weight: 650;
+}
+
+.solicitud input,
+.solicitud select,
+.solicitud textarea {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  margin: 0;
+  border: 1px solid var(--borde);
+  border-radius: 0.75rem;
+  background: #fbfdfb;
+  color: var(--texto);
+}
+
+.solicitud textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.solicitud input:focus-visible,
+.solicitud select:focus-visible,
+.solicitud textarea:focus-visible,
+.solicitud button:focus-visible,
+.solicitud ul button:focus-visible {
+  outline: 3px solid rgb(145 201 31 / 65%);
+  outline-offset: 2px;
+  border-color: var(--sol-verde);
+}
+
+.solicitud form > button[type="button"] {
+  min-width: 0;
+  min-height: 3rem;
+  margin: 0 var(--sol-margen);
+  border-radius: 0.75rem;
+  font-weight: 650;
+}
+
+.solicitud form > button[type="button"] + button[type="button"] {
+  border: 1px solid var(--sol-verde);
+  background: #fff;
+  color: var(--sol-verde);
+}
+
+.solicitud form > button[type="button"] + button[type="button"]:hover {
+  background: #eef6ef;
+}
+
+.solicitud form > button[type="submit"] {
+  grid-column: 1 / -1;
+  min-height: 3.25rem;
+  margin: 0 var(--sol-margen) var(--sol-margen);
+  border-radius: 0.75rem;
+  background: var(--sol-verde);
+  font-weight: 700;
+}
+
+.solicitud form > button[type="submit"]:hover {
+  background: var(--sol-lima);
+  color: var(--sol-verde);
+}
+
+.solicitud button:disabled {
+  cursor: not-allowed;
+  opacity: 0.62;
+}
+
+.solicitud form > .aviso,
+.solicitud form > .error,
+.solicitud form > ul {
+  grid-column: 1 / -1;
+  margin: 0 var(--sol-margen);
+}
+
+.solicitud form > .aviso {
+  padding: 0.8rem 1rem;
+  border-left: 4px solid var(--sol-lima);
+  border-radius: 0.55rem;
+  background: #f1f7f1;
+}
+
+.solicitud form > .error {
+  padding: 0.8rem 1rem;
+  border-left: 4px solid #b54708;
+  border-radius: 0.55rem;
+  background: #fff4ed;
+  color: #8f3300;
+}
+
+.solicitud form > ul {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.solicitud form > ul button {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.65rem;
+  background: #f7faf7;
+  color: var(--texto);
+  text-align: left;
+}
+
+.solicitud form > ul button:hover {
+  border-color: var(--sol-verde);
+  background: #eef6ef;
+}
+
+@media (max-width: 560px) {
+  .solicitud {
+    --sol-margen: 1rem;
+    padding: 1rem 0.75rem 2rem;
+  }
+
+  .solicitud form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    border-radius: 1.1rem;
+  }
+
+  .solicitud form > h1 {
+    font-size: 1.65rem;
+  }
+
+  .solicitud form > button[type="button"] {
+    grid-column: 1 / -1;
+    min-height: 3.1rem;
+  }
+
+  .solicitud form > button[type="submit"] {
+    min-height: 3.2rem;
+  }
+}
